@@ -28,3 +28,10 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Build from a hidden worktree
+        run: |
+          git worktree add --detach .worktrees/hidden HEAD
+          cd .worktrees/hidden
+          bun install --frozen-lockfile
+          bun run build

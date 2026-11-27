@@ -6,6 +6,8 @@ import {defineConfig} from 'astro/config'
 export default defineConfig({
   site: 'https://crucibledx.dev',
   vite: {
+    // Do not discover a parent checkout's tsconfig when building from .worktrees.
+    tsconfig: './tsconfig.json',
     plugins: [tailwindcss()],
   },
   integrations: [
