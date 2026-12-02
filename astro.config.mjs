@@ -6,7 +6,11 @@ import {defineConfig} from 'astro/config'
 export default defineConfig({
   site: 'https://crucibledx.dev',
   vite: {
-    // Do not discover a parent checkout's tsconfig when building from .worktrees.
+    // Vite 8 looks for a file's tsconfig by walking up until one includes the file, so in a worktree
+    // under another checkout's .worktrees it can reach that checkout's tsconfig.json, whose extends
+    // does not resolve without its node_modules. Naming ours stops the walk for the build; Astro
+    // loads this file with the importer <root>/index.html, which tsconfig.json includes for that
+    // reason. Upstream: https://github.com/vitejs/vite/issues/23672
     tsconfig: './tsconfig.json',
     plugins: [tailwindcss()],
   },
