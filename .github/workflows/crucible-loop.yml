@@ -30,12 +30,11 @@ jobs:
 
   # Required by the main-branch ruleset: fails while blocking review threads are unresolved.
   # Submitted reviews only re-check the gate (no model run).
-  # Skip drafts here, not in loop-review: a skip inside the reusable workflow reports a skipped `review / review`,
-  # which can land after the real review of the same commit and, counting as passed, hide its verdict.
+  # No draft condition here: loop-review reads the PR's draft state when it runs, skips only the reviewer for a draft,
+  # and still runs the gate. The event payload's draft flag can be stale (a push racing `gh pr ready`, or a re-run),
+  # and skipping on it would leave the head unreviewed.
   review:
-    if: >-
-      contains(fromJSON('["pull_request","pull_request_review"]'), github.event_name) &&
-      !github.event.pull_request.draft
+    if: contains(fromJSON('["pull_request","pull_request_review"]'), github.event_name)
     uses: crucibledx/factory-loop/.github/workflows/loop-review.yml@v0
     secrets: inherit
 
