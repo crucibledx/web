@@ -1,15 +1,15 @@
 # Crucible Web
 
-> Marketing site and documentation for [Crucible](https://crucibledx.dev) — the Developer Experience infrastructure platform.
- 
+> Marketing site and documentation for [Crucible](https://crucibledx.dev) — open-source infrastructure for coding harnesses.
+
 ## Products Covered
 
-| Product                                    | Page               | Status         |
-|--------------------------------------------|--------------------|----------------|
-| **Forge CLI**                              | `/forge`           | ✅ Shipped     |
-| **Forge Skills Starter**                   | `/starter`         | ✅ Shipped     |
-| **Ember**                                  | `/ember`           | 🚧 In development |
-| **Smelt / Anvil / Lathe / Foundry / Cast** | `/about` (roadmap) | 📋 Planned     |
+| Product                                    | Page               | Status                          |
+| ------------------------------------------ | ------------------ | ------------------------------- |
+| **Forge CLI**                              | `/forge`           | ✅ Shipped (v0.7.0)             |
+| **Forge Skills Starter**                   | `/starter`         | ✅ Shipped                      |
+| **Ember**                                  | `/ember`           | 🚧 Pre-release (v0.1.0-alpha.2) |
+| **Smelt / Anvil / Lathe / Foundry / Cast** | `/about` (roadmap) | 📋 Planned                      |
 
 ## Stack
 
