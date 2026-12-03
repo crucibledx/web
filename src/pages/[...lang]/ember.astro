@@ -14,6 +14,7 @@ const t = useTranslations(locale, 'ember')
 const messages = getMessages(locale, 'ember')
 
 const loopSteps = messages.loop.steps as string[]
+const releaseItems = messages.release.items as Array<{cmd: string; desc: string}>
 const landscapeItems = messages.landscape.items as Array<{
   tool: string
   does: string
@@ -23,6 +24,41 @@ const landscapeItems = messages.landscape.items as Array<{
 
 <MarketingLayout title={t('meta.title')} description={t('meta.description')} locale={locale}>
   <Hero headline={t('hero.headline')} subheadline={t('hero.subheadline')} badge={t('hero.badge')} />
+
+  <section class="marketing-section">
+    <div class="marketing-container">
+      <SectionHeading heading={t('release.heading')} description={t('release.description')} />
+      <div class="marketing-table-wrap mt-10" tabindex="0" role="region" aria-label={t('release.heading')}>
+        <table class="marketing-table">
+          <thead>
+            <tr>
+              <th>{t('release.thCommand')}</th>
+              <th>{t('release.thDescription')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              releaseItems.map((item) => (
+                <tr>
+                  <td class="font-mono text-xs font-medium whitespace-nowrap text-molten-600 dark:text-molten-400">
+                    {item.cmd}
+                  </td>
+                  <td>{item.desc}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 max-w-3xl text-sm leading-6 text-steel-600 dark:text-steel-300">{t('release.note')}</p>
+      <a
+        href="https://github.com/crucibledx/ember/releases/tag/v0.1.0-alpha.2"
+        class="mt-6 inline-flex font-medium text-molten-600 hover:text-molten-700 dark:text-molten-400"
+      >
+        {t('release.link')}
+      </a>
+    </div>
+  </section>
 
   <section class="marketing-section marketing-section-muted">
     <div class="marketing-container">

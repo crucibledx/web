@@ -1,7 +1,9 @@
 ---
 title: Commands
-description: All 12 Forge CLI commands with descriptions and usage.
+description: Forge CLI commands for released resource sync and main plugin workflows.
 ---
+
+Forge v0.7.0 is the latest tagged release. Sections marked **on main** describe implemented development-branch functionality that is not in v0.7.0 yet.
 
 ## Core Commands
 
@@ -52,6 +54,46 @@ forge health
 ```
 
 Displays: last sync time, sync frequency, drift count, source reachability, active coding harnesses, log and report statistics.
+
+## Plugin and Compile Commands (on main)
+
+The commands and configuration in this section are implemented on Forge's `main` branch and await a tagged release.
+
+### `forge plugin validate`
+
+Validates an Agent Plugins 1.0 package and reports its per-harness portability.
+
+### Plugin delivery through `forge sync`
+
+Declare plugins in `.crucible/forge.config.yaml` for project scope or `~/.crucible/forge.config.yaml` for user scope. A plugin's scope must match the config file that declares it.
+
+```yaml
+plugins:
+  - name: crucible-loop
+    source:
+      type: git
+      url: git@github.com:crucibledx/factory-loop.git
+      path: plugins/crucible-loop
+      ref: main
+    harnesses: [claude-code, droid]
+    scope: project
+```
+
+`forge sync` validates and resolves each package, records the lockfile, emits one tree per supported harness, and registers the plugin. Droid and Claude Code are supported; an invalid package or unreachable source aborts before any write.
+
+For Droid, Forge emits `.factory-plugin/marketplace.json` with a `local` marketplace source. It merges only its own `extraKnownMarketplaces` and `enabledPlugins` keys into `.factory/settings.local.json` at project scope or `~/.factory/settings.json` at user scope. Restart Droid after sync so it installs the settings-declared plugins.
+
+### `forge compile`
+
+Shows what `forge sync` would compile without writing to the project, plugin cache, lockfile, or manifests.
+
+```bash
+forge compile
+forge compile --harness droid
+forge compile --check
+```
+
+The current compile core creates one unit per harness and scope, lock v2 entries, and canonical manifests. It runs **link**, **normalize**, and **dedupe** passes. Normalize adapts frontmatter for the target harness, including Droid tool mapping, and marks an agent invalid when none of its tools map. Dedupe defers repeated skills and reports near-duplicates. Profile, minify, budget, guardian, and reading native harness plugins as sources remain later work.
 
 ## Configuration Commands
 

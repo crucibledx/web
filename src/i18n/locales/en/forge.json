@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Forge CLI — Crucible",
-    "description": "Forge syncs skills, rules, and workflows across coding harnesses. Install v0.7.0 with npm, Homebrew, or Scoop."
+    "description": "Forge v0.7.0 syncs coding-harness resources. Main adds Droid, Agent Plugins delivery, and the compile core."
   },
   "hero": {
-    "headline": "One source. Five coding harnesses.",
-    "subheadline": "Forge v0.7.0 distributes shared skills, rules, and workflows from Git or local sources. It writes native paths and formats for Claude Code, Cursor, Windsurf, Copilot, and Cline. Preview changes, detect drift, and sync on demand or on a schedule.",
+    "headline": "One source. Native output for coding harnesses.",
+    "subheadline": "Forge v0.7.0 distributes shared skills, rules, and workflows to Claude Code, Cursor, Windsurf, Copilot, and Cline. On main, Forge also supports Droid and delivers Agent Plugins 1.0 packages to Droid and Claude Code.",
     "ctaPrimary": "Install Forge →",
     "ctaSecondary": "View Commands →",
     "terminalDemo": "forge init → forge sync"
@@ -29,9 +29,9 @@
     "note": "Use the starter as a source, or point Forge at the repository you already have."
   },
   "architecture": {
-    "heading": "Shipped sync architecture. Planned extension boundaries.",
-    "description": "Forge v0.7.0 separates pure domain logic, command handlers, and I/O adapters. Its transactional sync pipeline resolves every source before protected writes. Native plugin delivery and the compiler remain roadmap milestones.",
-    "diagramAlt": "Forge v0.7.0 architecture — domain, application, and infrastructure layers above the transactional sync pipeline, with separate v0.8 plugin-delivery and v0.9 compiler boundaries"
+    "heading": "Shipped sync safety. Plugin delivery on main.",
+    "description": "Forge v0.7.0 resolves every source before protected writes, with dry-run, ownership protections, and rollback reporting. On main, declarative plugin delivery and the compile core extend the same sync discipline; those changes are not in a tagged release yet.",
+    "diagramAlt": "Forge v0.7.0 architecture and release roadmap for native plugin delivery and the compiler"
   },
   "demos": {
     "heading": "The sync workflow",
@@ -51,7 +51,7 @@
     ]
   },
   "commands": {
-    "heading": "Commands for the full sync workflow",
+    "heading": "Commands for sync, plugins, and compile planning",
     "thCommand": "Command",
     "thDescription": "What it does",
     "items": [
@@ -65,16 +65,21 @@
       {"cmd": "forge source remove", "desc": "Removes a source with optional cleanup of synced files."},
       {"cmd": "forge source edit", "desc": "Edits a source with its current values pre-filled."},
       {"cmd": "forge scheduler", "desc": "Installs, removes, and checks OS-level auto-sync scheduling."},
+      {
+        "cmd": "forge plugin validate",
+        "desc": "On main: validates a plugin package and reports per-harness portability."
+      },
+      {"cmd": "forge compile", "desc": "On main: shows the compile plan without writing files."},
       {"cmd": "forge telemetry", "desc": "Shows local telemetry status, configuration, and collected events."},
       {"cmd": "forge uninstall", "desc": "Removes Forge configuration, scheduling, and tracked synced files."}
     ]
   },
   "assistants": {
-    "heading": "Five coding harnesses. One source.",
+    "heading": "Five released harnesses. Droid on main.",
     "thAssistant": "Harness",
     "thPaths": "Target paths",
     "thTransforms": "Transforms",
-    "footer": "Each harness definition owns its paths and transforms. Command handlers stay unchanged.",
+    "footer": "Forge v0.7.0 owns the five released harness definitions. Main adds Droid loose-resource sync and native plugin delivery for Droid and Claude Code.",
     "learnMore": "Read the harness reference →",
     "items": [
       {
@@ -93,7 +98,8 @@
         "paths": ".github/skills/, .github/instructions/",
         "transform": ".md → .instructions.md + frontmatter"
       },
-      {"name": "Cline", "paths": ".cline/skills/, .clinerules/", "transform": "None (passthrough)"}
+      {"name": "Cline", "paths": ".cline/skills/, .clinerules/", "transform": "None (passthrough)"},
+      {"name": "Droid (main)", "paths": ".factory/skills/, .factory/commands/", "transform": "None (passthrough)"}
     ]
   },
   "features": {
@@ -157,34 +163,39 @@
     }
   },
   "compiler": {
-    "heading": "Roadmap: plugins in v0.8. Compiler in v0.9.",
-    "description": "Forge v0.7.0 is the current release. The next milestones add native plugin delivery and then a compiler for coding-harness context. These capabilities are planned, not shipped.",
-    "diagramAlt": "Forge roadmap — v0.8 native plugin delivery to Droid and Claude Code, v0.8.x plugin management and verification, and the planned v0.9 compiler boundary",
+    "heading": "Plugin delivery and compile core on main.",
+    "description": "Forge v0.7.0 is the latest tagged release. Main implements declarative Agent Plugins delivery and the compile core with link, normalize, and dedupe passes. These changes await a tagged release; native plugin import and the remaining compiler passes are not shipped.",
+    "diagramAlt": "Forge release roadmap — native plugin delivery, marketplace and load-check work, and the compiler boundary",
     "items": [
       {
         "icon": "📦",
-        "title": "v0.8 · Plugin packages",
-        "description": "Package skills, commands, agents, hooks, MCP servers, rules, and output styles with Agent Plugins 1.0."
+        "title": "Main · Plugin packages",
+        "description": "Declare Agent Plugins 1.0 packages from local or pinned Git sources and deliver them through forge sync."
       },
       {
         "icon": "🎯",
-        "title": "v0.8 · Droid and Claude Code",
-        "description": "Deliver packages through both harnesses' native plugin systems first. Other harnesses follow in later waves."
+        "title": "Main · Droid and Claude Code",
+        "description": "Emit per-harness plugin trees and register them with each harness's native plugin system."
       },
       {
         "icon": "🔐",
-        "title": "v0.8 · Locked installs",
-        "description": "Use local or pinned Git sources. Record resolved commits, content hashes, per-harness output hashes, and variants in a lockfile."
+        "title": "Main · Locked installs",
+        "description": "Record resolved commits, content hashes, per-harness output hashes, and variants in a lockfile."
       },
       {
-        "icon": "🔀",
-        "title": "v0.8.x · Plugin workflow",
-        "description": "Add plugin add, remove, update, and list commands, drift reporting, marketplace catalogs, and harness load checks."
+        "icon": "🛒",
+        "title": "Main · Droid marketplace flow",
+        "description": "Emit .factory-plugin/marketplace.json with a local source and merge forge-owned extraKnownMarketplaces and enabledPlugins keys into Droid settings."
       },
       {
         "icon": "🌳",
-        "title": "v0.9 · Compiler",
-        "description": "Compile and guard context for Droid and Claude Code after plugin delivery. Spec 0005 approves the v0.9 design; these capabilities remain planned, not shipped."
+        "title": "Main · Compile core",
+        "description": "Use compile units, lock v2, manifests, and link, normalize, and dedupe passes. forge compile is read-only and plan-only."
+      },
+      {
+        "icon": "🧭",
+        "title": "Later · Remaining work",
+        "description": "Profile, minify, budget, guardian, native plugin import, and harness load checks remain follow-up work."
       }
     ]
   },

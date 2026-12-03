@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "Ember — OpenTelemetry for Coding Agents — Crucible",
-    "description": "Ember is a Go OpenTelemetry Collector distribution that reconstructs agent session trees and groups cross-harness work with ember.work.id. In development."
+    "description": "Ember v0.1.0-alpha.2 is a published OpenTelemetry Collector pre-release with setup, doctor, up, and down commands."
   },
   "hero": {
-    "badge": "In development",
+    "badge": "v0.1.0-alpha.2 · Pre-release",
     "headline": "Session trees. Connected agent work.",
-    "subheadline": "Ember reconstructs session and workstream trees across processes and machines. It groups related work across coding harnesses with ember.work.id and exports standard OTLP to your existing backend. Content capture is off by default."
+    "subheadline": "Ember v0.1.0-alpha.2 is a published pre-release for macOS on Apple silicon. It configures coding-harness telemetry and exports standard OTLP to your existing backend. Content capture is off by default."
+  },
+  "release": {
+    "heading": "Published pre-release: v0.1.0-alpha.2",
+    "description": "The alpha.2 offline darwin-arm64 tarball includes the collector and commands to configure, validate, run, and diagnose an installation.",
+    "thCommand": "Command",
+    "thDescription": "What it does",
+    "items": [
+      {"cmd": "ember setup --dry-run", "desc": "Lists detected harnesses and planned file changes without writing."},
+      {"cmd": "ember setup", "desc": "Configures harness telemetry and backs up every changed file."},
+      {
+        "cmd": "ember doctor",
+        "desc": "Checks config, Ember, ports, export endpoints, and known harnesses with suggested fixes."
+      },
+      {"cmd": "ember up", "desc": "Starts Ember in the background and waits for its status endpoint."},
+      {"cmd": "ember down", "desc": "Stops only the recorded Ember process after verifying its status endpoint."},
+      {"cmd": "ember run validate", "desc": "Validates the rendered collector config without starting Ember."}
+    ],
+    "note": "This build does not include the local observability stack. Pass --endpoint URL to ember setup, or start your own backend at the configured loopback addresses.",
+    "link": "Download alpha.2 →"
   },
   "problem": {
     "heading": "Agent telemetry loses the session tree",
@@ -29,14 +48,14 @@
     ]
   },
   "architecture": {
-    "heading": "A collector for coding harnesses",
-    "diagramAlt": "Ember architecture — machine agents and an optional gateway export OTLP to an existing backend",
-    "caption": "Ember runs as an agent on each machine. An optional gateway merges machines. Your backend receives standard OTLP."
+    "heading": "V1 design: a collector for coding harnesses",
+    "diagramAlt": "Ember v1 architecture design — machine agents and an optional gateway export OTLP to an existing backend",
+    "caption": "The v1 design runs Ember as an agent on each machine, with an optional gateway merging machines. Your backend receives standard OTLP."
   },
   "sessionTree": {
-    "heading": "One session. One trace tree.",
-    "description": "Ember reconstructs parent and child relationships within each session or workstream. ember.work.id groups related work across harnesses without changing trace IDs or merging every session into a universal trace.",
-    "diagramAlt": "Ember session tree — orchestrator, agents, subagents, and tool calls reconstructed into one trace tree per session or workstream"
+    "heading": "V1 design: one session. One trace tree.",
+    "description": "The Ember v1 design reconstructs parent and child relationships within each session or workstream. ember.work.id groups related work across harnesses without changing trace IDs or merging every session into a universal trace.",
+    "diagramAlt": "Ember v1 session-tree design — orchestrator, agents, subagents, and tool calls reconstructed into one trace tree per session or workstream"
   },
   "loop": {
     "heading": "Shared context. Connected telemetry.",
@@ -44,7 +63,7 @@
     "steps": ["Author resources", "Forge syncs", "Agents work", "Ember joins traces", "Inspect in your backend"]
   },
   "value": {
-    "heading": "The context needed to inspect agent work",
+    "heading": "The v1 context model for inspecting agent work",
     "items": [
       {
         "icon": "🌳",
@@ -65,10 +84,10 @@
   },
   "otel": {
     "heading": "Standard OTLP. Your existing backend.",
-    "description": "Ember is a <strong>custom OpenTelemetry Collector distribution written in Go</strong>. Harness adapters combine native telemetry with local session records. Upstream collector components provide batching, retries, memory limits, and exporters.",
+    "description": "Ember is a <strong>custom OpenTelemetry Collector distribution written in Go</strong>. The v1 design combines native telemetry with local session records and uses upstream collector components for batching, retries, memory limits, and exporters.",
     "claudeCode": {
       "title": "Session trees",
-      "description": "Connect every session, subagent, and tool call with deterministic trace and span IDs. Droid and Claude Code are the initial adapters."
+      "description": "Connect every session, subagent, and tool call with deterministic trace and span IDs. Droid and Claude Code are the initial v1 adapters."
     },
     "ember": {
       "title": "Work and usage context",
@@ -78,7 +97,7 @@
       "title": "Open export",
       "description": "Send traces, logs, and metrics over standard OTLP. Keep using Grafana, Datadog, Dash0, or another compatible backend."
     },
-    "footer": "These capabilities describe the Ember v1 design. Ember is in development and is not yet released."
+    "footer": "Alpha.2 includes the setup and collector lifecycle commands above. The broader adapter, dashboard, and gateway capabilities describe the Ember v1 design, not a complete alpha.2 feature list."
   },
   "dashboard": {
     "heading": "Planned Grafana dashboards",
@@ -95,14 +114,14 @@
     "versions": {
       "title": "WORK AND SESSION LINEAGE"
     },
-    "caption": "Mock data. The v1 design includes Agent tree, Overview, Tools and MCP, and Cost dashboards. Ember is in development."
+    "caption": "Mock data. The Agent tree, Overview, Tools and MCP, and Cost dashboards are planned for v1 and are not included in alpha.2."
   },
   "landscape": {
     "heading": "Complement the tools you already run",
     "thTool": "Tool",
     "thDoes": "What it does",
     "thRelationship": "Ember's role",
-    "footer": "Ember complements harness telemetry and observability backends. It does not replace either.",
+    "footer": "Ember's v1 design complements harness telemetry and observability backends. It does not replace either.",
     "items": [
       {
         "tool": "Factory Analytics",

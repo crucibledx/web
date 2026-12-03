@@ -75,6 +75,6 @@ Default schedule: every 30 minutes. Configurable via cron expression in `forge.c
 
 ## What's next
 
-- [Commands reference](/forge/commands) — all 12 commands
+- [Commands reference](/forge/commands) — released commands and main plugin workflows
 - [Configuration](/forge/configuration) — full `forge.config.yaml` reference
 - [Supported coding harnesses](/forge/assistants) — target paths and transforms for each harness
