@@ -93,7 +93,7 @@ forge compile --harness droid
 forge compile --check
 ```
 
-The current compile core creates one unit per harness and scope, lock v2 entries, and canonical manifests. The **link** pass is the only implemented transform pass. Normalize, dedupe, profile, minify, budget, guardian, and reading native harness plugins as sources remain later work.
+The current compile core creates one unit per harness and scope, lock v2 entries, and canonical manifests. It runs **link**, **normalize**, and **dedupe** passes. Normalize adapts frontmatter for the target harness, including Droid tool mapping, and marks an agent invalid when none of its tools map. Dedupe defers repeated skills and reports near-duplicates. Profile, minify, budget, guardian, and reading native harness plugins as sources remain later work.
 
 ## Configuration Commands
 

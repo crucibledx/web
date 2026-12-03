@@ -33,14 +33,14 @@ The following functionality is implemented on Forge's `main` branch but is not i
 
 - One compile unit per harness and scope
 - Lock v2 and canonical compile manifests
-- The link pass for dependency and component references
+- Link, normalize, and dedupe passes, including Droid tool mapping and duplicate-skill deferral
 - Read-only, plan-only `forge compile` reports and CI checks
 
 ## Forge later work
 
 - Plugin add, remove, update, and list commands and expanded drift reporting
 - Producer marketplace commands and native harness load checks
-- Normalize, dedupe, profile, minify, and budget compiler passes
+- Profile, minify, and budget compiler passes
 - Guardian and native Droid, Claude Code, and Codex plugin import
 - Additional harness waves
 

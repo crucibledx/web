@@ -39,9 +39,9 @@ Install with npm, Homebrew, or Scoop. Standalone binaries and an install script 
 - Locked local and pinned Git plugin sources, per-harness emitted trees, and native settings registration
 - Droid marketplace catalogs using `.factory-plugin/marketplace.json` and forge-owned settings keys
 - `forge plugin validate` and the read-only, plan-only `forge compile`
-- Compile units, lock v2, manifests, and the link pass
+- Compile units, lock v2, manifests, and link, normalize, and dedupe passes
 
-Normalize, dedupe, profile, minify, budget, guardian, native plugin import, and harness load checks remain later work. They are not shipped in v0.7.0 or claimed as complete on main.
+Profile, minify, budget, guardian, native plugin import, and harness load checks remain later work. They are not shipped in v0.7.0 or claimed as complete on main.
 
 [Forge documentation →](/forge/commands)
 

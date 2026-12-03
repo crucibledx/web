@@ -27,7 +27,7 @@ Main implements Agent Plugins 1.0 packages and native plugin delivery to Droid a
 
 Droid and Claude Code load the installed plugins. Forge does not reimplement their plugin runtimes or host a registry. For Droid, sync emits `.factory-plugin/marketplace.json` with a `local` source and merges forge-owned `extraKnownMarketplaces` and `enabledPlugins` keys into the appropriate settings file.
 
-The main compile core creates one unit per harness and scope, writes lock v2 and manifests during sync, and runs the link pass. `forge compile` is read-only and plan-only. Normalize, dedupe, profile, minify, budget, guardian, and native plugin import remain later work.
+The main compile core creates one unit per harness and scope, writes lock v2 and manifests during sync, and runs link, normalize, and dedupe passes. Normalize adapts frontmatter for the target harness; dedupe defers repeated skills and reports near-duplicates. `forge compile` is read-only and plan-only. Profile, minify, budget, guardian, and native plugin import remain later work.
 
 ## Ember
 

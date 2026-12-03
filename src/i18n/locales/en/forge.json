@@ -164,7 +164,7 @@
   },
   "compiler": {
     "heading": "Plugin delivery and compile core on main.",
-    "description": "Forge v0.7.0 is the latest tagged release. Main implements declarative Agent Plugins delivery and the compile core with its link pass. These changes await a tagged release; native plugin import and the remaining compiler passes are not shipped.",
+    "description": "Forge v0.7.0 is the latest tagged release. Main implements declarative Agent Plugins delivery and the compile core with link, normalize, and dedupe passes. These changes await a tagged release; native plugin import and the remaining compiler passes are not shipped.",
     "diagramAlt": "Forge release roadmap — native plugin delivery, marketplace and load-check work, and the compiler boundary",
     "items": [
       {
@@ -190,12 +190,12 @@
       {
         "icon": "🌳",
         "title": "Main · Compile core",
-        "description": "Use compile units, lock v2, manifests, and the link pass. forge compile is read-only and plan-only."
+        "description": "Use compile units, lock v2, manifests, and link, normalize, and dedupe passes. forge compile is read-only and plan-only."
       },
       {
         "icon": "🧭",
         "title": "Later · Remaining work",
-        "description": "Normalize, dedupe, profile, minify, budget, guardian, native plugin import, and harness load checks remain follow-up work."
+        "description": "Profile, minify, budget, guardian, native plugin import, and harness load checks remain follow-up work."
       }
     ]
   },
