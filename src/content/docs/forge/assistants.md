@@ -3,17 +3,20 @@ title: Supported Coding Harnesses
 description: What Forge does for each coding harness.
 ---
 
-Forge supports 5 coding harnesses. Each has different config paths, directory structures, and file formats. Forge handles the differences automatically.
+Forge v0.7.0 supports five coding harnesses for loose-resource sync. Each has different config paths, directory structures, and file formats. Forge handles the differences automatically. Main adds Droid support, which is not in v0.7.0 yet.
 
 ## Harness comparison
 
-| Harness            | Project Paths                                              | Transforms                               |
-| ------------------ | ---------------------------------------------------------- | ---------------------------------------- |
-| **Claude Code**    | `.claude/skills/`, `.claude/rules/`, `.claude/commands/`   | None (passthrough)                       |
-| **Cursor**         | `.cursor/rules/`                                           | `.md` → `.mdc` + frontmatter             |
-| **Windsurf**       | `.windsurf/rules/`, `.windsurf/workflows/`                 | Frontmatter injection                    |
-| **GitHub Copilot** | `.github/skills/`, `.github/instructions/`                 | `.md` → `.instructions.md` + frontmatter |
-| **Cline**          | `.cline/skills/`, `.clinerules/`, `.clinerules/workflows/` | None (passthrough)                       |
+| Harness            | Project Paths                                              | Transforms                               | Availability |
+| ------------------ | ---------------------------------------------------------- | ---------------------------------------- | ------------ |
+| **Claude Code**    | `.claude/skills/`, `.claude/rules/`, `.claude/commands/`   | None (passthrough)                       | v0.7.0       |
+| **Cursor**         | `.cursor/rules/`                                           | `.md` → `.mdc` + frontmatter             | v0.7.0       |
+| **Windsurf**       | `.windsurf/rules/`, `.windsurf/workflows/`                 | Frontmatter injection                    | v0.7.0       |
+| **GitHub Copilot** | `.github/skills/`, `.github/instructions/`                 | `.md` → `.instructions.md` + frontmatter | v0.7.0       |
+| **Cline**          | `.cline/skills/`, `.clinerules/`, `.clinerules/workflows/` | None (passthrough)                       | v0.7.0       |
+| **Droid**          | `.factory/skills/`, `.factory/commands/`                   | None (passthrough)                       | Main         |
+
+Main also delivers Agent Plugins 1.0 packages to Droid and Claude Code. Plugin delivery uses each harness's native plugin system rather than the loose-resource paths below.
 
 ## Per-harness details
 
@@ -84,6 +87,19 @@ Cline uses standard Markdown. No transforms needed.
 **Global paths:**
 
 - `~/Cline/Rules/`, `~/Cline/Workflows/`
+
+### Droid (on main)
+
+Droid uses standard Markdown for loose skills and commands. It has no loose-rule target; plugin rules use the native plugin delivery flow instead.
+
+**Project paths:**
+
+- `.factory/skills/` — skill files
+- `.factory/commands/` — command files
+
+**Global paths:**
+
+- `~/.factory/skills/`, `~/.factory/commands/`
 
 ## Adding a new coding harness
 

@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Crucible — Infrastructure for Coding Harnesses",
-    "description": "Forge distributes skills, rules, and workflows across coding harnesses. Ember traces agent work as OpenTelemetry."
+    "description": "Forge distributes skills, rules, workflows, and plugins across coding harnesses. Ember is an OpenTelemetry Collector pre-release for coding-agent telemetry."
   },
   "hero": {
     "headline": "Ship shared context. Trace agent work.",
-    "subheadline": "Crucible builds open-source infrastructure for coding harnesses. Forge distributes skills, rules, and workflows across your tools. Ember reconstructs agent session trees and groups cross-harness work with ember.work.id.",
+    "subheadline": "Crucible builds open-source infrastructure for coding harnesses. Forge distributes skills, rules, and workflows across your tools. Ember is an OpenTelemetry Collector pre-release for session trees, usage, and work attribution.",
     "ctaPrimary": "Get Started →",
     "ctaSecondary": "GitHub →",
     "terminalDemo": "forge sync"
@@ -25,7 +25,7 @@
     "visibility": {
       "icon": "🔍",
       "title": "Agent work crosses session boundaries",
-      "description": "Orchestrators, agents, subagents, and tool calls produce disconnected telemetry. Ember reconstructs each session or workstream tree and groups cross-harness work with ember.work.id."
+      "description": "Orchestrators, agents, subagents, and tool calls produce disconnected telemetry. Ember's v1 design reconstructs each session or workstream tree and groups cross-harness work with ember.work.id."
     }
   },
   "howItWorks": {
@@ -45,7 +45,7 @@
   },
   "tools": {
     "heading": "Native output for coding harnesses",
-    "more": "Droid and Claude Code plugin delivery is planned for Forge v0.8."
+    "more": "Forge v0.7.0 syncs five harnesses. Droid support and plugin delivery for Droid and Claude Code are implemented on main and not yet in a tagged release."
   },
   "ecosystem": {
     "heading": "Focused tools. Open protocols.",
@@ -62,8 +62,8 @@
     },
     "ember": {
       "name": "Ember",
-      "description": "A Go OpenTelemetry Collector distribution for session trees, usage, MCP, and work attribution across coding harnesses.",
-      "badge": "In development"
+      "description": "A Go OpenTelemetry Collector pre-release with setup, diagnostics, and background lifecycle commands for coding-agent telemetry.",
+      "badge": "v0.1.0-alpha.2"
     },
     "more": "More products on the {link} — Smelt, Anvil, Lathe, Foundry, Cast.",
     "roadmapLink": "roadmap"

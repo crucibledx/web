@@ -7,15 +7,15 @@ Crucible is a platform of focused open-source tools. Each product integrates wit
 
 ## Product overview
 
-| Product     | Type           | Purpose                            | Status              |
-| ----------- | -------------- | ---------------------------------- | ------------------- |
-| **Forge**   | CLI            | Resource sync for coding harnesses | ✅ Shipped (v0.7.0) |
-| **Ember**   | OTel Collector | Cross-harness agent tracing        | 🚧 In development   |
-| **Smelt**   | Library        | Shared plugin engine               | 📋 Designed         |
-| **Anvil**   | SDK            | Plugin development SDK             | 📋 Designed         |
-| **Lathe**   | MCP Server     | Forge commands as MCP tools        | 📋 Designed         |
-| **Foundry** | Web + API      | Plugin registry/marketplace        | 📋 Designed         |
-| **Cast**    | CLI            | Frontend/embed scaffolding         | 📋 Designed         |
+| Product     | Type           | Purpose                            | Status                          |
+| ----------- | -------------- | ---------------------------------- | ------------------------------- |
+| **Forge**   | CLI            | Resource sync for coding harnesses | ✅ Shipped (v0.7.0)             |
+| **Ember**   | OTel Collector | Coding-agent telemetry             | 🚧 Pre-release (v0.1.0-alpha.2) |
+| **Smelt**   | Library        | Shared plugin engine               | 📋 Designed                     |
+| **Anvil**   | SDK            | Plugin development SDK             | 📋 Designed                     |
+| **Lathe**   | MCP Server     | Forge commands as MCP tools        | 📋 Designed                     |
+| **Foundry** | Web + API      | Plugin registry/marketplace        | 📋 Designed                     |
+| **Cast**    | CLI            | Frontend/embed scaffolding         | 📋 Designed                     |
 
 ## Shipped
 
@@ -25,7 +25,7 @@ Forge distributes skills, rules, and workflows from Git or local sources to codi
 
 Install with npm, Homebrew, or Scoop. Standalone binaries and an install script are also available.
 
-**Current capabilities:**
+**Released capabilities:**
 
 - **12 commands** — init, sync, status, health, config, source management, scheduler, telemetry, uninstall
 - **5 coding harnesses** — Claude Code, Cursor, Windsurf, GitHub Copilot, Cline
@@ -33,11 +33,15 @@ Install with npm, Homebrew, or Scoop. Standalone binaries and an install script 
 - **3 layouts** — canonical, pre-structured, and hybrid, auto-detected
 - **Transactional writes** — dry-run, backups, drift detection, and rollback with explicit incomplete-recovery reporting
 
-**Roadmap:**
+**Implemented on main, awaiting a tagged release:**
 
-- **v0.8** — Agent Plugins 1.0 packages delivered through Droid and Claude Code's native plugin systems. Local and pinned Git sources, lockfiles, content hashes, and per-harness variants.
-- **v0.8.x** — Plugin management commands, drift reporting, marketplace catalog emission, and harness load checks.
-- **v0.9** — Compiler and guardian release. Forge spec 0005 approves the design; these capabilities are planned, not shipped.
+- Droid loose-resource sync and Agent Plugins 1.0 delivery to Droid and Claude Code through `forge sync`
+- Locked local and pinned Git plugin sources, per-harness emitted trees, and native settings registration
+- Droid marketplace catalogs using `.factory-plugin/marketplace.json` and forge-owned settings keys
+- `forge plugin validate` and the read-only, plan-only `forge compile`
+- Compile units, lock v2, manifests, and the link pass
+
+Normalize, dedupe, profile, minify, budget, guardian, native plugin import, and harness load checks remain later work. They are not shipped in v0.7.0 or claimed as complete on main.
 
 [Forge documentation →](/forge/commands)
 
@@ -51,27 +55,26 @@ A convention-based template for building, testing, and delivering agent skills, 
 
 [Starter documentation →](/starter/overview)
 
-## In development
+## Pre-release
 
-### Ember
+### Ember v0.1.0-alpha.2
 
-Ember is OpenTelemetry for coding agents. It is written in Go as a custom OpenTelemetry Collector distribution.
+Ember is OpenTelemetry for coding agents, written in Go as a custom OpenTelemetry Collector distribution. The published alpha.2 pre-release provides an offline `darwin-arm64` tarball for macOS on Apple silicon.
 
-One binary runs as an agent on each machine, with an optional gateway for merging machines. Harness adapters combine native telemetry with local session records. Deterministic IDs connect sessions, subagents, and tool calls into one trace tree per session or workstream across processes and machines.
+The pre-release includes:
 
-The v1 design includes:
+- **`ember setup`** — preview or configure detected harnesses, with backups for every changed file
+- **`ember doctor`** — check config, Ember, ports, export endpoints, and known harnesses with fixes
+- **`ember up` and `ember down`** — start and stop a background Ember process safely
+- **`ember run validate`** — validate the rendered collector config without starting it
+- **Standard OTLP export** — send telemetry to an existing backend
+- **Privacy by default** — content capture off unless explicitly enabled
 
-- **Droid and Claude Code adapters** — the initial coding harnesses
-- **Cross-harness work attribution** — `ember.work.id` joins work done for the same ticket
-- **Usage and tool context** — tokens, Droid credits, Claude Code cost, and MCP server and tool names
-- **Human attribution** — who started and participated in agent work
-- **Standard OTLP export** — traces, logs, and metrics sent to an existing backend
-- **Privacy by default** — metadata only, content capture off, and explicit attribute allowlists
-- **Grafana dashboards** — Agent tree, Overview, Tools and MCP, and Cost
+Alpha.2 does **not** include the local observability stack. Pass `--endpoint URL` to `ember setup`, or start your own backend at the configured loopback addresses.
 
-Ember does not replace coding harnesses or observability backends. It connects their telemetry and exports to the backend you already run.
+The broader Ember v1 design includes Droid and Claude Code adapters, deterministic session trees, cross-harness work attribution, optional gateway mode, and Grafana dashboards. Those design goals are not a complete alpha.2 feature list.
 
-[Learn more about Ember →](/ember)
+[Download Ember alpha.2 →](https://github.com/crucibledx/ember/releases/tag/v0.1.0-alpha.2)
 
 ## Planned
 

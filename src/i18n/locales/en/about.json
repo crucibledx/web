@@ -5,13 +5,16 @@
   },
   "hero": {
     "headline": "Don't compete. Complete.",
-    "subheadline": "Crucible builds open-source tools that make coding harnesses work better. Forge distributes shared context. Ember reconstructs session trees and groups agent work across harnesses. Each product integrates with the tools and backends developers already use."
+    "subheadline": "Crucible builds open-source tools that make coding harnesses work better. Forge distributes shared context. Ember is an OpenTelemetry Collector pre-release for coding-agent telemetry. Each product integrates with the tools and backends developers already use."
   },
   "metaphor": {
     "heading": "The metallurgy metaphor",
     "description": "A crucible is the vessel where raw materials are refined under pressure into something useful. Every product name maps to a stage in the metalworking process.",
     "items": [
-      {"name": "Forge", "description": "— Shape raw materials into useful tools (CLI that shapes configs)"},
+      {
+        "name": "Forge",
+        "description": "— Shape raw materials into useful tools (shared resource and plugin distribution)"
+      },
       {"name": "Smelt", "description": "— Extract pure metal from ore (shared plugin engine library)"},
       {"name": "Anvil", "description": "— The surface you build on (SDK for third-party plugins)"},
       {"name": "Lathe", "description": "— Precision shaping tool (MCP server wrapping forge commands)"},
@@ -62,10 +65,15 @@
     "thStatus": "Status",
     "footer": "Architecture: focused CLIs, with shared infrastructure where products need it. See {link}.",
     "architectureLink": "platform architecture",
-    "diagramAlt": "Crucible product phases — shipped Forge milestones, Ember in development, and future Forge plugin and compiler milestones",
+    "diagramAlt": "Crucible product phases — Forge v0.7.0, Ember alpha.2 pre-release, and upcoming Forge plugin and compiler releases",
     "items": [
       {"name": "Forge", "type": "CLI", "purpose": "Resource sync · v0.7.0", "status": "Shipped"},
-      {"name": "Ember", "type": "OTel Collector", "purpose": "Cross-harness agent tracing", "status": "In development"},
+      {
+        "name": "Ember",
+        "type": "OTel Collector",
+        "purpose": "Agent telemetry · v0.1.0-alpha.2",
+        "status": "Pre-release"
+      },
       {"name": "Smelt", "type": "Library", "purpose": "Shared plugin engine", "status": "Designed"},
       {"name": "Anvil", "type": "SDK", "purpose": "Plugin development SDK", "status": "Designed"},
       {"name": "Lathe", "type": "MCP Server", "purpose": "Forge commands as MCP tools", "status": "Designed"},
