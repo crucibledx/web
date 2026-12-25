@@ -1,0 +1,8 @@
+# Plain text so `curl ... | sh` and `irm ... | iex` get the script as-is, and browsers show it instead of downloading.
+/ember/install.sh
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ember/install.ps1
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff

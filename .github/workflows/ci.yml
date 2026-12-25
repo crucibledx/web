@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Ember install scripts match crucibledx/ember
+        run: scripts/ember-install-scripts.sh check
+
       - name: Format check
         run: bun run format:check
 

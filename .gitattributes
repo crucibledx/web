@@ -1,0 +1,5 @@
+# Served byte-for-byte as copies of crucibledx/ember install/; no line-ending conversion on checkout.
+public/ember/install.* -text
+# Run by sh and read by it; a CR breaks both on Windows checkouts.
+scripts/ember-install-scripts.sh text eol=lf
+scripts/ember-install.ref text eol=lf
