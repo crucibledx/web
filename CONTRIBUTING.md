@@ -35,6 +35,8 @@ src/
     docs/              # Starlight documentation (Markdown)
   assets/              # Logos (diagrams and demo GIFs come from crucibledx/assets)
 public/                # Static files served as-is
+  ember/install.*      # Copies of crucibledx/ember install/ (see below)
+scripts/               # Repo tooling
 ```
 
 ## Adding Documentation
@@ -69,6 +71,19 @@ Diagrams are served from the [`crucibledx/assets`](https://github.com/crucibledx
 - **In Markdown content:** use the raw URL directly: `![Alt](https://github.com/crucibledx/assets/raw/main/<path>)`
 
 To add or update a diagram, edit the source `.drawio` in the assets repo, export, optimize with SVGO, and commit.
+
+## Ember Install Scripts
+
+`crucibledx.dev/ember/install.sh` and `/ember/install.ps1` serve `public/ember/`, byte-for-byte copies of `install/` in
+[`crucibledx/ember`](https://github.com/crucibledx/ember) at the commit in `scripts/ember-install.ref`. Don't edit them
+here. When `install/` changes on Ember's `main` (CI warns when it does), copy the new scripts and pin that commit:
+
+```bash
+scripts/ember-install-scripts.sh sync          # or: sync <ember commit sha>
+scripts/ember-install-scripts.sh check         # CI runs this; fails if the copies differ from the pinned commit
+```
+
+An Ember release alone needs no change here: the scripts install the latest release unless `EMBER_VERSION` pins one.
 
 ## Before You Submit
 

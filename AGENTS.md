@@ -30,6 +30,8 @@ bun run build && bun run preview                                           # ser
 - Diagrams and demo GIFs come from `crucibledx/assets`; edit them there, not here.
 - Product facts on the site (commands, flags, install methods) come from each product repo's `main`, not from drafts or
   roadmaps.
+- `public/ember/install.*` are copies of crucibledx/ember `install/`; update them with
+  `scripts/ember-install-scripts.sh sync`, never by hand (see `CONTRIBUTING.md`).
 - Public env vars are listed in `.env.example`. Never commit `.env`.
 - `bunfig.toml` sets `linker = "isolated"` so optional peers resolve per dependent (the hoisted layout breaks the
   Astro language server's YAML service). Keep it; `bun.lock` stays the source of truth for versions.
